@@ -30,6 +30,8 @@ Women have an older age structure than men. Their median age is 32.9 years, comp
 
 *Source: INEGI, SIESVIM, Table 618.*
 
+Note: Percentages are calculated using the population aged 5 and older as the denominator.
+
 Between 1990 and 2020, the share of the population with higher education increased substantially for both women and men in Mexico. Over this period, the gender gap narrowed from 2.0 to just 0.1 percentage points, with women nearly reaching parity with men by 2020.
 
 2. **Avarage years of schooling**
@@ -37,6 +39,7 @@ Between 1990 and 2020, the share of the population with higher education increas
 ![Avarage years of schooling](../images/avarage_years_of_schooling.png)
 
 Source: INEGI, Encuesta Intercensal 2025, Table 11.
+
 
 Average years of schooling vary considerably across age groups in Mexico. Women have slightly higher educational attainment among younger age groups, while men have an advantage among older adults. The gap is particularly pronounced among those aged 60 and older, suggesting that gender disparities in education are much smaller among younger generations.
 
@@ -56,7 +59,11 @@ Source: INEGI, Encuesta Intercensal 2025.
 
 Among Mexico's economically inactive population in 2025, 61.5% of women were dedicated to household duties, compared with only 5.4% of men. In contrast, students accounted for 50.3% of economically inactive men but only 24.3% of women. These differences highlight the unequal distribution of household responsibilities and suggest that unpaid domestic work may be an important barrier to women's participation in the labor market.
 
-Source: INEGI, Encuesta Intercensal 2025, Tables 22 and 24.
+Source: INEGI, Encuesta Intercensal 2025, INEGI. Tabulados con enfoque de género, tabla 13
+
+Note: Percentages are calculated separately for women and men outside the labor force. Each bar sums to 100%. Labels are shown for shares of 5% or more.
+
+“Other” refers to INEGI’s category “Persons engaged in other non-economic activities.”
 
 ### Care
 
@@ -88,6 +95,8 @@ Overall, these findings suggest that caregiving responsibilities place a disprop
 8. **Asset ownership**
 
 ![Ownership](../images/ownership.png)
+
+Source: INEGI, Encuesta Intercensal 2025, Tables 22 and 24.
 
 Gender disparities are evident in both indicators. Vehicle availability is 15.5 percentage points higher in households with a male reference person, although this does not imply individual vehicle ownership. Similarly, among owner-occupied dwellings, men are more frequently identified as sole owners than women, with a 16.7 percentage point gap. These findings highlight gender differences in household characteristics and asset ownership.
 

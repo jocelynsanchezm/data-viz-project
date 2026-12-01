@@ -352,3 +352,143 @@ figcaption {
     max-width: 860px;
   }
 }
+.profile-explorer {
+  --profile-blue: #205ca8;
+  --profile-blue-tint: #eaf3ff;
+  padding: clamp(16px, 4vw, 32px);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.profile-controls, .profile-cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+}
+
+.profile-controls label { display: grid; gap: 4px; font-size: .84rem; font-weight: 700; }
+
+.profile-controls select, .profile-controls button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #b8adc7;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.profile-controls button {
+  align-self: end;
+  background: #412263;
+  border-color: #412263;
+  color: white;
+  cursor: pointer;
+}
+
+.profile-controls :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+.profile-headline {
+  margin: 24px 0 15px;
+  font: 700 clamp(22px, 4vw, 34px)/1.18 Georgia, serif;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+
+.profile-card h3 { margin: 0; font-size: 1.12rem; }
+.profile-card p { margin: 6px 0; }
+.profile-scope, .profile-note { color: var(--muted); font-size: .78rem; line-height: 1.5; }
+.profile-gap { font-weight: 700; }
+.profile-row { padding: 4px 7px; margin-block: 3px; border: 1px solid transparent; border-radius: 5px; }
+.profile-row-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 5px; font-size: .82rem; }
+.profile-track { height: 7px; margin-top: 4px; background: #eeebf2; border-radius: 99px; }
+.profile-bar { display: block; height: 100%; border-radius: inherit; transition: width .35s ease; }
+.profile-row[data-sex="women"] .profile-bar { background: var(--purple); }
+.profile-row[data-sex="men"] .profile-bar { background: #138578; }
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-bar { transition: none; }
+}
+
+.profile-care { margin-top: 12px; }
+.profile-care-grids {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 8px;
+}
+.profile-care-group {
+  --person-color: #7627b8;
+  padding: clamp(6px, 2vw, 14px);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+.profile-care-group[data-sex="men"] { --person-color: #138578; }
+.profile-care-group strong { color: var(--person-color); font-size: 1.3em; }
+.profile-people {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(1px, .5vw, 5px);
+  max-width: 185px;
+}
+.profile-people span {
+  aspect-ratio: 1;
+  background: #ded8e6;
+  clip-path: polygon(35% 0, 65% 0, 70% 25%, 85% 42%, 85% 67%, 70% 67%, 70% 100%, 54% 100%, 50% 73%, 46% 100%, 30% 100%, 30% 67%, 15% 67%, 15% 42%, 30% 25%);
+}
+.profile-people .filled { background: var(--person-color); }
+
+.profile-note { margin-top: 14px; }
+.profile-note summary { cursor: pointer; width: fit-content; }
+.profile-row[data-selected="true"],
+.profile-care-group[data-selected="true"] {
+  background: var(--profile-blue-tint);
+  border-color: var(--profile-blue);
+}
+
+#labor-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 662 / 596;
+  border: 0;
+}
+
+#labor-map-explorer {
+  padding: 12px;
+  background: #f7f3fd;
+  border-radius: 8px;
+}
+
+#labor-map-state {
+  font: inherit;
+  max-width: 100%;
+}
+
+#labor-map-detail {
+  margin: 6px 0 0;
+}
+
+.labor-map-tooltip {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  max-width: calc(100vw - 16px);
+  padding: 9px 12px;
+  border: 1px solid #e2d9eb;
+  border-radius: 8px;
+  background: white;
+  color: #252032;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 15%);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-line;
+}

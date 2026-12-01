@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore the gender gap in Mexico</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="profile.js" defer></script>
+</head>
+<body>
+  <nav class="contents" aria-label="Main navigation">
+    <a href="index.html">The story</a>
+    <a href="explore.html" aria-current="page">Explore the gap</a>
+  </nav>
+
+  <main>
+        <section class="chapter profile" id="profile" aria-labelledby="profile-title">
+        <div class="prose">
+            <h1 id="profile-title">What does the gender gap look like for you?</h1>
+                <p>
+                Choose an age group and education level, then switch perspectives
+                to compare work, pay, and care for women and men in Mexico.
+                </p>
+        </div>
+        <div class="profile-explorer" hidden>
+            <div class="profile-controls">
+            <label>Perspective
+                <select id="profile-sex"><option value="women">Woman</option><option value="men">Man</option></select>
+            </label>
+            <label>Age group <select id="profile-age"></select></label>
+            <label>Education <select id="profile-education"></select></label>
+            <button type="button" id="profile-switch">Switch perspective</button>
+            </div>
+            <p class="profile-note">Education filters income. Age filters labor force participation. Care figures are national.</p>
+            <div class="profile-results" aria-live="polite" aria-atomic="true">
+            <p class="profile-headline"></p>
+            <div class="profile-cards"></div>
+            <article class="profile-card profile-care" aria-labelledby="profile-care-title">
+                <h3 id="profile-care-title">Who provides care?</h3>
+                <p class="profile-scope">Provided care to someone in their own or another household.</p>
+                <p class="profile-gap"></p>
+                <div class="profile-care-grids"></div>
+            </article>
+            </div>
+            <details class="profile-note">
+            <summary>Sources &amp; notes</summary>
+            <p><strong>Income.</strong> INEGI, ENOE, Q2 2026. Workers aged 15+ working at least 35 hours per week and reporting positive labor income. Education filters this comparison. Relative gaps are rounded to whole percentages.</p>
+            <p><strong>Participation.</strong> INEGI, Encuesta Intercensal 2025. Age filters the share employed or actively looking for work.</p>
+            <p><strong>Care.</strong> INEGI, ENASIC 2022, Table 3.15. National rates for people aged 15+. Each grid represents 100 people, with filled figures rounded to the nearest person.</p>
+            </details>
+        </div>
+        <noscript><p class="prose">Enable JavaScript to explore the comparisons, or read the Work, Care, and Income chapters above.</p></noscript>
+        </section>
+  </main>
+</body>
+</html>

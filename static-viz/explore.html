@@ -6,6 +6,19 @@
   <title>Explore the gender gap in Mexico</title>
   <link rel="stylesheet" href="styles.css">
   <script src="profile.js" defer></script>
+  <style>
+    .profile-highlight { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+    .profile-highlight legend { padding: 0; margin-bottom: 4px; font-size: .84rem; font-weight: 700; }
+    .profile-highlight-options { display: flex; gap: 4px; }
+    .profile-highlight-options label { position: relative; flex: 1; }
+    .profile-highlight-options input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .profile-highlight-options span { padding: .65rem .5rem; text-align: center; border: 1px solid #b9a9c9; border-radius: 6px; background: white; }
+    .profile-highlight-options input:checked + span { background: #3d205d; color: white; }
+    .profile-highlight-options input:focus-visible + span { outline: 3px solid #8522ed; outline-offset: 2px; }
+    @media (min-width: 801px) {
+      .profile-explorer .profile-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
   <nav class="contents" aria-label="Main navigation">
@@ -18,20 +31,22 @@
         <div class="prose">
             <h1 id="profile-title">What does the gender gap look like for you?</h1>
                 <p>
-                Choose an age group and education level, then switch perspectives
-                to compare work, pay, and care for women and men in Mexico.
+                Compare women’s and men’s earnings, labor force participation, and unpaid caregiving in Mexico.
                 </p>
         </div>
         <div class="profile-explorer" hidden>
             <div class="profile-controls">
-            <label>Perspective
-                <select id="profile-sex"><option value="women">Woman</option><option value="men">Man</option></select>
-            </label>
+            <fieldset class="profile-highlight">
+                <legend>Highlight results for</legend>
+                <div class="profile-highlight-options">
+                    <label><input type="radio" name="profile-sex" value="women" checked><span>Women</span></label>
+                    <label><input type="radio" name="profile-sex" value="men"><span>Men</span></label>
+                </div>
+            </fieldset>
             <label>Age group <select id="profile-age"></select></label>
             <label>Education <select id="profile-education"></select></label>
-            <button type="button" id="profile-switch">Switch perspective</button>
             </div>
-            <p class="profile-note">Education filters income. Age filters labor force participation. Care figures are national.</p>
+            <p class="profile-note">Choose a group to highlight. Age changes the work comparison, and education changes the earnings comparison.</p>
             <div class="profile-results" aria-live="polite" aria-atomic="true">
             <p class="profile-headline"></p>
             <div class="profile-cards"></div>

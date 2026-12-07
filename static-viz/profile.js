@@ -2,6 +2,9 @@
 // notebooks/05_care.ipynb and notebooks/06_salary_gap.ipynb.
 // Each pair is [women, men].
 async function initializeProfile() {
+  const profilePanel = document.querySelector(".profile-explorer");
+  if (!profilePanel) return;
+
   const response = await fetch("./profile-data.json");
 
   if (!response.ok) {
@@ -15,8 +18,7 @@ async function initializeProfile() {
   } = await response.json();
 
 const profileGroups = ["Women", "Men"];
-const profilePanel = document.querySelector(".profile-explorer");
-const profileSex = document.querySelector("#profile-sex");
+const profileSexOptions = profilePanel.querySelectorAll('input[name="profile-sex"]');
 const profileAge = document.querySelector("#profile-age");
 const profileEducation = document.querySelector("#profile-education");
 const profileNumber = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
@@ -83,10 +85,11 @@ function updateProfileCard(index, selected, values, scope, summary) {
 }
 
 function renderProfile() {
-  const isMen = profileSex.value === "men";
+  const isMen = profilePanel.querySelector('input[name="profile-sex"]:checked').value === "men";
   const selected = Number(isMen);
   const other = 1 - selected;
   const group = profileGroups[selected];
+  const comparisonGroup = profileGroups[other].toLowerCase();
   const income = profileIncome[profileEducation.value];
   const participation = profileParticipation[profileAge.value];
   const incomeGap = Math.round(Math.abs(income[selected] / income[other] - 1) * 100);
@@ -98,7 +101,7 @@ function renderProfile() {
 
   updateProfileCard(0, selected, income,
     profileEducation.value,
-    `At the same education level, ${group.toLowerCase()} earn ${incomeGap}% ${isMen ? "more than women" : "less than men"} on average.`);
+    `At the same education level, ${group.toLowerCase()} earn ${incomeGap}% ${isMen ? "more" : "less"} than ${comparisonGroup} on average. This percentage is relative to ${comparisonGroup}’s average earnings.`);
 
   updateProfileCard(1, selected, participation,
     `Age ${profileAge.value}`,
@@ -113,14 +116,9 @@ function renderProfile() {
   });
 }
 
-for (const control of [profileSex, profileAge, profileEducation]) {
+for (const control of [...profileSexOptions, profileAge, profileEducation]) {
   control.addEventListener("change", renderProfile);
 }
-
-document.querySelector("#profile-switch").addEventListener("click", () => {
-  profileSex.value = profileSex.value === "men" ? "women" : "men";
-  renderProfile();
-});
 
 renderProfile();
 profilePanel.hidden = false;
